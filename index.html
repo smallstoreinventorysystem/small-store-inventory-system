@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#274d73">
+  <meta name="description" content="Manage store products, update quantities, and review stock value.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Store Inventory">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Small Store Inventory System</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span>Small Store Inventory</a><button id="install-button" type="button">Install app</button></header>
+    <section class="hero"><div><p class="eyebrow">STORE STOCK, AT A GLANCE</p><h1>Know what’s<br><span>on your shelves.</span></h1><p class="hero-copy">Keep your product list tidy, update quantities, and see the value of your stock.</p></div><div class="hero-art" aria-hidden="true"><div class="shelf shelf-one"><i></i><i></i><i></i></div><div class="shelf shelf-two"><i></i><i></i><i></i></div><div class="shelf-line"></div></div></section>
+
+    <section class="summary-grid" aria-label="Inventory summary"><article class="summary-card value-card"><span class="summary-icon">₱</span><div><p>Total stock value</p><strong id="stock-value">₱0.00</strong></div></article><article class="summary-card"><span class="summary-icon items-icon">▤</span><div><p>Products</p><strong id="product-count">0</strong></div></article><article class="summary-card"><span class="summary-icon units-icon">▦</span><div><p>Total units</p><strong id="unit-count">0</strong></div></article><article class="summary-card"><span class="summary-icon low-icon">!</span><div><p>Low stock</p><strong id="low-stock-count">0</strong></div></article></section>
+
+    <section class="main-grid">
+      <section class="panel add-panel"><div class="section-heading"><div><p class="eyebrow">ADD TO INVENTORY</p><h2>New product</h2></div><span class="step-badge">01</span></div><p class="muted">Enter the product details and starting quantity.</p>
+        <form id="product-form">
+          <label for="product-name">Product name</label><input id="product-name" type="text" maxlength="70" placeholder="e.g. Bottled water" required>
+          <label for="category">Category</label><input id="category" type="text" maxlength="35" placeholder="e.g. Drinks" value="General">
+          <div class="form-row"><div><label for="quantity">Starting quantity</label><input id="quantity" type="number" min="0" step="1" value="1" required></div><div><label for="unit-cost">Unit cost (₱)</label><div class="money-input"><span>₱</span><input id="unit-cost" type="number" min="0" step="0.01" placeholder="0.00" required></div></div></div>
+          <button class="add-button" type="submit">＋ Add product</button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel inventory-panel"><div class="section-heading inventory-heading"><div><p class="eyebrow">YOUR STORE</p><h2>Inventory</h2></div><span id="shown-count" class="shown-count">0 products</span></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search products or category" aria-label="Search inventory"></label><select id="stock-filter" aria-label="Filter by stock"><option value="all">All stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>UNIT COST</th><th>QUANTITY</th><th>STOCK VALUE</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table><div id="empty-state" class="empty-state"><span>▤</span><p>No products yet.<br>Add your first item to start.</p></div></div>
+        <p class="table-note">Low stock means 5 units or fewer. Stock value uses unit cost × quantity.</p>
+      </section>
+    </section>
+    <footer><span>Small Store Inventory System</span><span>Inventory is saved on this device.</span></footer>
+  </main>
+</body>
+</html>
