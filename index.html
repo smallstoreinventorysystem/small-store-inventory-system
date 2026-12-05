@@ -10,6 +10,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
   <title>Small Store Inventory System</title>
 </head>
@@ -17,6 +19,7 @@
   <main class="app">
     <header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span>Small Store Inventory</a><button id="install-button" type="button">Install app</button></header>
     <section class="hero"><div><p class="eyebrow">STORE STOCK, AT A GLANCE</p><h1>Know what’s<br><span>on your shelves.</span></h1><p class="hero-copy">Keep your product list tidy, update quantities, and see the value of your stock.</p></div><div class="hero-art" aria-hidden="true"><div class="shelf shelf-one"><i></i><i></i><i></i></div><div class="shelf shelf-two"><i></i><i></i><i></i></div><div class="shelf-line"></div></div></section>
+    <p id="database-message" class="database-message" role="status" aria-live="polite" hidden></p>
 
     <section class="summary-grid" aria-label="Inventory summary"><article class="summary-card value-card"><span class="summary-icon">₱</span><div><p>Total stock value</p><strong id="stock-value">₱0.00</strong></div></article><article class="summary-card"><span class="summary-icon items-icon">▤</span><div><p>Products</p><strong id="product-count">0</strong></div></article><article class="summary-card"><span class="summary-icon units-icon">▦</span><div><p>Total units</p><strong id="unit-count">0</strong></div></article><article class="summary-card"><span class="summary-icon low-icon">!</span><div><p>Low stock</p><strong id="low-stock-count">0</strong></div></article></section>
 
@@ -34,10 +37,15 @@
       <section class="panel inventory-panel"><div class="section-heading inventory-heading"><div><p class="eyebrow">YOUR STORE</p><h2>Inventory</h2></div><span id="shown-count" class="shown-count">0 products</span></div>
         <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search products or category" aria-label="Search inventory"></label><select id="stock-filter" aria-label="Filter by stock"><option value="all">All stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div>
         <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>UNIT COST</th><th>QUANTITY</th><th>STOCK VALUE</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table><div id="empty-state" class="empty-state"><span>▤</span><p>No products yet.<br>Add your first item to start.</p></div></div>
+        <nav id="inventory-pagination" class="inventory-pagination" aria-label="Inventory pages">
+          <button id="previous-page" type="button" aria-label="Previous products">← Previous</button>
+          <span id="page-label">Page 1 of 1</span>
+          <button id="next-page" type="button" aria-label="Next products">Next →</button>
+        </nav>
         <p class="table-note">Low stock means 5 units or fewer. Stock value uses unit cost × quantity.</p>
       </section>
     </section>
-    <footer><span>Small Store Inventory System</span><span>Inventory is saved on this device.</span></footer>
+    <footer><span>Small Store Inventory System</span><span>Products are saved in the shared database.</span></footer>
   </main>
 </body>
 </html>

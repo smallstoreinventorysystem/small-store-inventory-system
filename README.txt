@@ -1,8 +1,13 @@
 Small Store Inventory System (#12)
 
-Web/PWA source files: index.html, style.css, app.js, manifest.json, service-worker.js, and app icons.
-Python source: small_store_inventory_system.py (standalone command-line version).
+Web/PWA files: index.html, style.css, app.js, manifest.json, service-worker.js, icons, supabase-config.js, and supabase_schema.sql.
 
-Stock value is calculated as unit cost multiplied by quantity. Products can be added, searched, filtered for low/out-of-stock items, adjusted with plus/minus controls, or deleted. Duplicate product names add the entered quantity to the existing item and update its category and unit cost.
+Setup for shared saved inventory (no login):
+1. Create a Supabase project.
+2. Run all of supabase_schema.sql from Dashboard > SQL Editor.
+3. Copy Project URL and Publishable key to supabase-config.js.
+4. Upload all web files to the root of the GitHub Pages repository.
 
-Upload web files to a public GitHub repository root and enable GitHub Pages from main / root. Open the HTTPS site once while online so its app shell is cached for offline use. Inventory is saved locally in the browser on that device.
+The web app seeds 35 starter items on first setup. It shows 10 inventory products per page with Previous/Next arrows. Added products and quantity updates are saved to Supabase; open or refresh the site from another browser/device to load the saved list. Internet is required for database access. Because no login is used, anyone with the public app link can add, change, or delete the shared inventory. Do not use a Secret/service_role key in supabase-config.js.
+
+The Python source small_store_inventory_system.py is a separate command-line version and saves its data locally as JSON.
